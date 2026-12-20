@@ -1,3 +1,13 @@
+> [!NOTE]
+> Yes, Claude wrote this doc, which is why it's... like that.  
+> I'll be rewriting it myself in the future in a more accessible manner.
+>
+> I had never written Swift before and was curious to experiment with it, so I came up with the idea for this app and had Claude help me put it together.
+>
+> I still don't really know Swift, though.
+
+---
+
 # ColorKit
 
 A native macOS app for the color work that happens while building for the web:
@@ -9,15 +19,14 @@ It lives in two places at once – a menu bar item for the quick things, and a w
 with seven tools for everything else – and it ships with `colorkit`, a command line
 version of the same engine.
 
-Everything is computed on your Mac. Nothing is uploaded, and the app makes no network
-requests at all.
+100% offline application. No network capabilities for anything, including telemetry or auto-updates.
 
 ---
 
 ## Requirements and setup
 
 - **macOS 26.5 or later**
-- **Xcode** – there is no prebuilt download, so you build it once from source
+- **Xcode**
 
 The simplest route is to open `ColorKit.xcodeproj` in Xcode and press **⌘R**. Once
 it is running you'll see an eyedropper icon in the menu bar.
@@ -39,7 +48,7 @@ Drag the app from there into `/Applications` to install.
 
 ---
 
-## The two ways in
+## Accessing the app
 
 ### The menu bar
 
@@ -49,10 +58,9 @@ Picker**, **Open ColorKit**, and **Quit**.
 
 ### The global shortcut
 
-Press **⌃⌥⌘C** from *any* app to pick a color off the screen. A loupe appears, you
-click a pixel, and the color is copied to your clipboard and added to the app's
-recents. The menu bar icon flashes a checkmark to confirm – useful precisely because
-you were looking at some other app when you pressed it.
+Use the global shortcut `⌃⌥⌘C` to pick a color off the screen. You can then click on any color
+on your screen to copy it to your clipboard and add to the app's
+"recents" list. The menu bar icon flashes a checkmark to confirm.
 
 The shortcut is only advertised in the panel once macOS has actually granted it, so if
 you don't see it listed, another app claimed the chord first. It's also the only
@@ -100,7 +108,7 @@ change the format of the color in-place.
 
 ---
 
-## The seven tools
+## Available tools
 
 ### Convert
 
@@ -202,7 +210,7 @@ how many.
 
 ## Settings
 
-Open with **⌘,**.
+Open with `⌘,`
 
 **Web-friendly mode** is the setting most worth knowing about. Turn it on and the app
 hides every format and shape that isn't hand-authorable sRGB, and keeps every value it
@@ -213,8 +221,8 @@ recalibrate. It is for the case where the output has to work everywhere and a
 The same section also holds whether to show the recents row and how many colors it
 keeps.
 
-**Shortcuts** lets you rebind the global sampling shortcut (⌃⌥⌘C by default) to
-whatever chord you'd rather use.
+**Shortcuts** lets you rebind the global sampling shortcut (`⌃⌥⌘C` by default) to
+whatever key combination you'd rather use.
 
 The output preferences are shared by every panel and also reachable from the output
 options icon beside the color field:
@@ -242,7 +250,7 @@ xcodebuild -project "ColorKit.xcodeproj" -target ColorKitCLI -destination 'platf
 It builds to `./build/Release/colorkit`. Copy it somewhere on your `PATH` if you want
 it permanently.
 
-### Nine commands
+### Available commands
 
 ```
 convert   Write a color in one format, or in all of them
@@ -340,15 +348,18 @@ There is no `mix` command, and that's deliberate: `convert` already accepts
 
 ## A few things worth knowing
 
-**Your spelling is kept.** The app treats the text you typed as the truth, not a
+**Your spelling is kept.**  
+The app treats the text you typed as the truth, not a
 canonicalized value derived from it. Colors you save, and colors you click in recents,
 come back the way you wrote them.
 
-**Out-of-gamut colors are shown, not hidden.** A color past sRGB's edge gets a badge
+**Out-of-gamut colors are shown, not hidden.**  
+A color past sRGB's edge gets a badge
 saying so rather than being silently clamped. Which format you ask for decides whether
 it has to move: hex can't hold it, `oklch()` can.
 
-**Where your data lives.** Projects are stored locally in the app's own database.
+**Where your data lives.**  
+Projects are stored locally in the app's own database.
 Preferences are stored in macOS's standard preferences for the app. Nothing else is
 written to disk unless you use **Save…** in the Export tool or import a file, both of
 which use a normal macOS file panel.
@@ -367,4 +378,5 @@ The full test suite:
 xcodebuild -project "ColorKit.xcodeproj" -scheme "ColorKit" -destination 'platform=macOS' test
 ```
 
-There are no third-party runtime dependencies. Swift 6, SwiftUI, SwiftData.
+There are no third-party runtime dependencies. Built solely with Swift 6, SwiftUI, and SwiftData.  
+(and Claude)
